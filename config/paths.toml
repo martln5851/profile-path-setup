@@ -1,0 +1,21 @@
+# paths.toml - directories considered for PATH, in order.
+# Read by lib/path_setup.sh. Missing directories are skipped.
+
+[meta]
+version = 1
+
+[[dirs]]
+path = "$HOME/.local/bin"
+note = "user scripts and pip --user"
+
+[[dirs]]
+path = "$HOME/bin"
+note = "hand-rolled helpers"
+
+[[dirs]]
+path = "$HOME/go/bin"
+note = "go install output"
+
+[[dirs]]
+path = "/opt/homebrew/bin"
+note = "apple silicon homebrew"
