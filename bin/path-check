@@ -1,0 +1,34 @@
+#!/usr/bin/env bash
+# path-check - show which configured bin directories are on PATH.
+set -eu
+
+repo_root="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
+PATHSETUP_CONFIG="${PATHSETUP_CONFIG:-$repo_root/config/paths.toml}"
+PATHSETUP_AUTOLOAD=0
+export PATHSETUP_CONFIG
+
+if [ ! -r "$PATHSETUP_CONFIG" ]; then
+    printf 'cannot read %s\n' "$PATHSETUP_CONFIG" >&2
+    exit 2
+fi
+
+# shellcheck source=../lib/path_setup.sh
+. "$repo_root/lib/path_setup.sh"
+
+count=0
+on_path=0
+while IFS= read -r entry; do
+    [ -n "$entry" ] || continue
+    dir="$(ps_expand "$entry")"
+    count=$((count + 1))
+    if ps_on_path "$dir"; then
+        on_path=$((on_path + 1))
+        printf 'on   %s\n' "$dir"
+    elif [ -d "$dir" ]; then
+        printf 'off  %s\n' "$dir"
+    else
+        printf 'skip %s (missing)\n' "$dir"
+    fi
+done < <(ps_entries)
+
+printf '%d entries, %d on PATH\n' "$count" "$on_path"
