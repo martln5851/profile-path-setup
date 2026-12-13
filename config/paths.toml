@@ -17,5 +17,9 @@ path = "$HOME/go/bin"
 note = "go install output"
 
 [[dirs]]
+path = "$HOME/.cargo/bin"
+note = "rustup shims"
+
+[[dirs]]
 path = "/opt/homebrew/bin"
 note = "apple silicon homebrew"
